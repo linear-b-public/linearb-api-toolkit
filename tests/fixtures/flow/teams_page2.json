@@ -1,0 +1,31 @@
+{
+  "count": 7,
+  "next": null,
+  "previous": "https://acme.appfireflow.com/v3/customer/core/teams/?limit=4",
+  "results": [
+    {
+      "id": 5,
+      "name": "Revenue",
+      "parent": 1,
+      "ancestors": [1],
+      "description": "Revenue org",
+      "visibility": "SHOW"
+    },
+    {
+      "id": 6,
+      "name": "Sales",
+      "parent": 5,
+      "ancestors": [1, 5],
+      "description": "Sales team",
+      "visibility": "SHOW"
+    },
+    {
+      "id": 7,
+      "name": "Secret Ops",
+      "parent": 1,
+      "ancestors": [1],
+      "description": "Hidden internal ops — not migrated when skip_hidden=true",
+      "visibility": "HIDE"
+    }
+  ]
+}

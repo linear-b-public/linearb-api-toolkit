@@ -1,0 +1,63 @@
+{
+  "count": 7,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "id": 1,
+      "name": "Acme",
+      "parent": null,
+      "ancestors": [],
+      "description": "Root organisation team",
+      "visibility": "SHOW"
+    },
+    {
+      "id": 2,
+      "name": "Engineering",
+      "parent": 1,
+      "ancestors": [1],
+      "description": "All engineering squads",
+      "visibility": "SHOW"
+    },
+    {
+      "id": 3,
+      "name": "Backend",
+      "parent": 2,
+      "ancestors": [1, 2],
+      "description": "Backend services team",
+      "visibility": "SHOW"
+    },
+    {
+      "id": 4,
+      "name": "Frontend",
+      "parent": 2,
+      "ancestors": [1, 2],
+      "description": "Frontend / web team",
+      "visibility": "SHOW"
+    },
+    {
+      "id": 5,
+      "name": "Revenue",
+      "parent": 1,
+      "ancestors": [1],
+      "description": "Revenue org",
+      "visibility": "SHOW"
+    },
+    {
+      "id": 6,
+      "name": "Sales",
+      "parent": 5,
+      "ancestors": [1, 5],
+      "description": "Sales team",
+      "visibility": "SHOW"
+    },
+    {
+      "id": 7,
+      "name": "Secret Ops",
+      "parent": 1,
+      "ancestors": [1],
+      "description": "Hidden internal ops — not migrated when skip_hidden=true",
+      "visibility": "HIDE"
+    }
+  ]
+}

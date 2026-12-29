@@ -1,0 +1,98 @@
+<svg viewBox="0 0 860 520" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <title>Flow (Appfire) to LinearB migration overview</title>
+  <desc>A diagram showing how teams, users and memberships migrate from Flow to LinearB via the API toolkit, with a three-step process: extract, transform, load.</desc>
+
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#888780"/>
+    </marker>
+  </defs>
+
+  <!-- ── Flow side ─────────────────────────────────────── -->
+  <rect x="30" y="30" width="200" height="56" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.5"/>
+  <text x="130" y="52" text-anchor="middle" font-size="14" font-weight="500" fill="#085041">Flow (Appfire)</text>
+  <text x="130" y="72" text-anchor="middle" font-size="11" fill="#0F6E56">appfireflow.com</text>
+
+  <!-- Flow entities -->
+  <rect x="30" y="120" width="90" height="44" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.2"/>
+  <text x="75" y="138" text-anchor="middle" font-size="12" font-weight="500" fill="#085041">Teams</text>
+  <text x="75" y="155" text-anchor="middle" font-size="10" fill="#0F6E56">hierarchy</text>
+
+  <rect x="130" y="120" width="90" height="44" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.2"/>
+  <text x="175" y="138" text-anchor="middle" font-size="12" font-weight="500" fill="#085041">Users</text>
+  <text x="175" y="155" text-anchor="middle" font-size="10" fill="#0F6E56">name + email</text>
+
+  <rect x="30" y="178" width="190" height="44" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.2"/>
+  <text x="125" y="196" text-anchor="middle" font-size="12" font-weight="500" fill="#085041">Memberships</text>
+  <text x="125" y="213" text-anchor="middle" font-size="10" fill="#0F6E56">team ↔ user assignments</text>
+
+  <!-- bracket lines under Flow header -->
+  <line x1="75" y1="86" x2="75" y2="120" stroke="#5DCAA5" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="175" y1="86" x2="175" y2="120" stroke="#5DCAA5" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <!-- ── Arrow Flow → ETL ────────────────────────────────── -->
+  <line x1="230" y1="165" x2="308" y2="165" stroke="#888780" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ── ETL pipeline box ───────────────────────────────── -->
+  <rect x="310" y="110" width="240" height="200" rx="12" fill="none" stroke="#B4B2A9" stroke-width="1.5"/>
+
+  <!-- Extract -->
+  <rect x="322" y="122" width="216" height="42" rx="6" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="1"/>
+  <text x="430" y="138" text-anchor="middle" font-size="12" font-weight="500" fill="#2C2C2A">1  extract</text>
+  <text x="430" y="153" text-anchor="middle" font-size="10" fill="#5F5E5A">FlowClient — Bearer auth, 429 retry</text>
+
+  <!-- Transform -->
+  <rect x="322" y="174" width="216" height="66" rx="6" fill="#EEEDFE" stroke="#AFA9EC" stroke-width="1"/>
+  <text x="430" y="191" text-anchor="middle" font-size="12" font-weight="500" fill="#26215C">2  transform</text>
+  <text x="430" y="207" text-anchor="middle" font-size="10" fill="#534AB7">resolve hierarchy · cycle detection</text>
+  <text x="430" y="222" text-anchor="middle" font-size="10" fill="#534AB7">depth ≤ 10 · filter hidden teams</text>
+
+  <!-- Load -->
+  <rect x="322" y="250" width="216" height="42" rx="6" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="1"/>
+  <text x="430" y="266" text-anchor="middle" font-size="12" font-weight="500" fill="#2C2C2A">3  load</text>
+  <text x="430" y="281" text-anchor="middle" font-size="10" fill="#5F5E5A">top-down · wait_for_job · audit log</text>
+
+  <!-- label -->
+  <text x="430" y="328" text-anchor="middle" font-size="11" fill="#888780">linearb-api-toolkit</text>
+
+  <!-- ── Arrow ETL → LinearB ────────────────────────────── -->
+  <line x1="550" y1="210" x2="628" y2="210" stroke="#888780" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ── LinearB side ──────────────────────────────────── -->
+  <rect x="630" y="30" width="200" height="56" rx="10" fill="#EEEDFE" stroke="#7F77DD" stroke-width="1.5"/>
+  <text x="730" y="52" text-anchor="middle" font-size="14" font-weight="500" fill="#26215C">LinearB</text>
+  <text x="730" y="72" text-anchor="middle" font-size="11" fill="#534AB7">public-api.linearb.io</text>
+
+  <rect x="630" y="120" width="90" height="44" rx="6" fill="#EEEDFE" stroke="#7F77DD" stroke-width="1.2"/>
+  <text x="675" y="138" text-anchor="middle" font-size="12" font-weight="500" fill="#26215C">Teams</text>
+  <text x="675" y="155" text-anchor="middle" font-size="10" fill="#534AB7">parent_team</text>
+
+  <rect x="730" y="120" width="100" height="44" rx="6" fill="#EEEDFE" stroke="#7F77DD" stroke-width="1.2"/>
+  <text x="780" y="138" text-anchor="middle" font-size="12" font-weight="500" fill="#26215C">Users</text>
+  <text x="780" y="155" text-anchor="middle" font-size="10" fill="#534AB7">role = viewer</text>
+
+  <rect x="630" y="178" width="200" height="44" rx="6" fill="#EEEDFE" stroke="#7F77DD" stroke-width="1.2"/>
+  <text x="730" y="196" text-anchor="middle" font-size="12" font-weight="500" fill="#26215C">Memberships</text>
+  <text x="730" y="213" text-anchor="middle" font-size="10" fill="#534AB7">add_members · joined_at</text>
+
+  <line x1="675" y1="86" x2="675" y2="120" stroke="#AFA9EC" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="780" y1="86" x2="780" y2="120" stroke="#AFA9EC" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <!-- ── Entry points ───────────────────────────────────── -->
+  <text x="430" y="370" text-anchor="middle" font-size="12" font-weight="500" fill="#2C2C2A">how to run</text>
+
+  <!-- CLI pill -->
+  <rect x="200" y="385" width="470" height="40" rx="6" fill="none" stroke="#B4B2A9" stroke-width="1.2"/>
+  <rect x="210" y="393" width="30" height="24" rx="4" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="1"/>
+  <text x="225" y="409" text-anchor="middle" font-size="10" font-weight="500" fill="#444441">CLI</text>
+  <text x="252" y="409" font-size="11" fill="#5F5E5A" font-family="ui-monospace, monospace">python flow_migrate.py --workspace X --dry-run</text>
+
+  <!-- Wizard pill -->
+  <rect x="200" y="435" width="470" height="40" rx="6" fill="none" stroke="#B4B2A9" stroke-width="1.2"/>
+  <rect x="210" y="443" width="52" height="24" rx="4" fill="#EEEDFE" stroke="#AFA9EC" stroke-width="1"/>
+  <text x="236" y="459" text-anchor="middle" font-size="10" font-weight="500" fill="#26215C">wizard</text>
+  <text x="274" y="459" font-size="11" fill="#5F5E5A" font-family="ui-monospace, monospace">python wizard.py  →  [10] Migrate from Flow</text>
+
+  <!-- not migrated note -->
+  <text x="430" y="497" text-anchor="middle" font-size="10" fill="#888780">hidden teams · SSO-only users · membership roles not migrated</text>
+</svg>

@@ -1,0 +1,30 @@
+{
+  "_comment": "Responses for limit=1 calls used by FlowClient.get_counts(). Only 'count' is read — results array intentionally has one item to prove the limit works.",
+  "teams": {
+    "count": 7,
+    "next": null,
+    "previous": null,
+    "results": [
+      {
+        "id": 1,
+        "name": "Acme",
+        "parent": null,
+        "ancestors": [],
+        "description": "Root organisation team",
+        "visibility": "SHOW"
+      }
+    ]
+  },
+  "users": {
+    "count": 6,
+    "next": null,
+    "previous": null,
+    "results": [
+      {
+        "id": 10,
+        "name": "Alice Smith",
+        "email": "alice@acme.com"
+      }
+    ]
+  }
+}

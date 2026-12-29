@@ -1,0 +1,11 @@
+name,email,team,group1,group2,group3
+Sarah Chen,sarah.chen@acmedemo.com,API Team,Acme Corp,Engineering,
+James Park,james.park@acmedemo.com,API Team,Acme Corp,Engineering,
+Maya Patel,maya.patel@acmedemo.com,Web Team,Acme Corp,Engineering,Frontend
+Tom Rivera,tom.rivera@acmedemo.com,Web Team,Acme Corp,Engineering,Frontend
+Priya Singh,priya.singh@acmedemo.com,Web Team,Acme Corp,Engineering,Frontend
+Alex Kim,alex.kim@acmedemo.com,,Acme Corp,Engineering,
+Jordan Lee,jordan.lee@acmedemo.com,,Acme Corp,Engineering,
+Nina Brooks,nina.brooks@acmedemo.com,,Acme Corp,Engineering,Analytics
+Chris Wong,chris.wong@acmedemo.com,,Acme Corp,Engineering,Analytics
+Sam Torres,sam.torres@acmedemo.com,,Acme Corp,Engineering,Analytics

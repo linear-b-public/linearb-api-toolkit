@@ -1,0 +1,117 @@
+name: LinearB Metrics Sync
+
+# ── OFF BY DEFAULT ────────────────────────────────────────────────────────────
+# Nothing runs on a schedule until you turn it on:
+#   GitHub repo → Settings → Secrets and variables → Actions → Variables tab
+#   → New repository variable:  METRICS_SYNC_ENABLED = true
+# Delete the variable (or set it to anything else) to turn the schedule off again.
+# Manual runs ("Run workflow" button) work either way — they're always your choice.
+# Before turning it on, enable your connectors in config.yaml and add the secrets below.
+
+# ── Triggers ──────────────────────────────────────────────────────────────────
+on:
+  # Scheduled run (only when METRICS_SYNC_ENABLED = true) — adjust the cron
+  # expression to change cadence. Current: every day at 06:00 UTC.
+  # Examples:
+  #   '0 */6 * * *'   → every 6 hours
+  #   '0 8 * * 1-5'   → weekdays at 8am UTC
+  #   '0 6 * * *'     → daily at 6am UTC (current)
+  schedule:
+    - cron: '0 6 * * *'
+
+  # Manual trigger from the GitHub Actions UI ("Run workflow" button).
+  # Useful for ad-hoc syncs or testing changes before the next scheduled run.
+  workflow_dispatch:
+    inputs:
+      connector:
+        description: 'Connector to run (sonarqube | snyk | jenkins). Leave blank for all enabled connectors.'
+        required: false
+        default: ''
+      dry_run:
+        description: 'Dry run — fetch and transform but do NOT push to LinearB'
+        type: boolean
+        default: false
+
+# ── Jobs ──────────────────────────────────────────────────────────────────────
+jobs:
+  # ── Test gate: must pass before metrics sync runs ─────────────────────────
+  test:
+    name: Run test suite
+    runs-on: ubuntu-latest
+    # Scheduled runs are opt-in; manual runs always go ahead
+    if: github.event_name == 'workflow_dispatch' || vars.METRICS_SYNC_ENABLED == 'true'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run pytest
+        run: pytest --tb=short -q
+
+  # ── Metrics sync: only runs if tests pass ─────────────────────────────────
+  sync-metrics:
+    name: Sync metrics to LinearB
+    runs-on: ubuntu-latest
+    needs: [test]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      # Secrets are injected as environment variables.
+      # Set these in: GitHub repo → Settings → Secrets and variables → Actions → Secrets
+      #
+      # Required:
+      #   LINEARB_API_KEY   — LinearB API key
+      #   LINEARB_ORG_ID    — LinearB organization ID
+      #
+      # Per-connector (only needed if that connector is enabled in config.yaml):
+      #   SONAR_TOKEN       — SonarCloud / SonarQube token
+      #   SNYK_TOKEN        — Snyk API token
+      #   SNYK_ORG_ID       — Snyk organization ID
+      #   JENKINS_URL       — Jenkins base URL
+      #   JENKINS_USER      — Jenkins username
+      #   JENKINS_TOKEN     — Jenkins API token
+      - name: Sync metrics
+        env:
+          LINEARB_API_KEY: ${{ secrets.LINEARB_API_KEY }}
+          LINEARB_ORG_ID:  ${{ secrets.LINEARB_ORG_ID }}
+          SONAR_TOKEN:     ${{ secrets.SONAR_TOKEN }}
+          SNYK_TOKEN:      ${{ secrets.SNYK_TOKEN }}
+          SNYK_ORG_ID:     ${{ secrets.SNYK_ORG_ID }}
+          JENKINS_URL:     ${{ secrets.JENKINS_URL }}
+          JENKINS_USER:    ${{ secrets.JENKINS_USER }}
+          JENKINS_TOKEN:   ${{ secrets.JENKINS_TOKEN }}
+        run: |
+          ARGS="--mode ci"
+
+          # Append --connector if a specific one was requested
+          if [ -n "${{ inputs.connector }}" ]; then
+            ARGS="$ARGS --connector ${{ inputs.connector }}"
+          fi
+
+          # Append --dry-run if requested
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            ARGS="$ARGS --dry-run"
+          fi
+
+          echo "Running: python run.py $ARGS"
+          python run.py $ARGS

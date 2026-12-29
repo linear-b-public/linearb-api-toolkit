@@ -1,0 +1,37 @@
+{
+  "count": 6,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "team": {"id": 3, "name": "Backend"},
+      "apex_user": {"id": 10, "name": "Alice Smith", "email": "alice@acme.com"},
+      "membership_type": "contributor"
+    },
+    {
+      "team": {"id": 3, "name": "Backend"},
+      "apex_user": {"id": 11, "name": "Bob Jones", "email": "bob@acme.com"},
+      "membership_type": "manager"
+    },
+    {
+      "team": {"id": 4, "name": "Frontend"},
+      "apex_user": {"id": 12, "name": "Carol White", "email": "carol@acme.com"},
+      "membership_type": "contributor"
+    },
+    {
+      "team": {"id": 6, "name": "Sales"},
+      "apex_user": {"id": 13, "name": "Dave Brown", "email": "dave@acme.com"},
+      "membership_type": "contributor"
+    },
+    {
+      "team": {"id": 6, "name": "Sales"},
+      "apex_user": {"id": 15, "name": "Frank Green", "email": "frank@acme.com"},
+      "membership_type": "contributor"
+    },
+    {
+      "team": {"id": 2, "name": "Engineering"},
+      "apex_user": {"id": 10, "name": "Alice Smith", "email": "alice@acme.com"},
+      "membership_type": "manager"
+    }
+  ]
+}

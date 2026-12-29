@@ -1,0 +1,60 @@
+# LinearB API Toolkit — Configuration
+# ---------------------------------------------------------------
+# Secrets (API keys, tokens) must NOT be set here.
+# Set them as environment variables or GitHub Actions secrets instead.
+# See .env.example for the full list of supported env vars.
+# ---------------------------------------------------------------
+linearb_api_key: ""   # set via LINEARB_API_KEY env var
+linearb_org_id: ""    # set via LINEARB_ORG_ID env var  (reference only — not used in API calls)
+
+connectors:
+
+  sonarqube:
+    enabled: false                        # set to true once organization and repo_map are filled in
+    url: "https://sonarcloud.io"          # Change to your local SonarQube URL if needed
+    token: ""                             # set via SONAR_TOKEN env var
+    organization: "your-sonarcloud-org"   # Required for SonarCloud, optional for SonarQube
+    repo_map:
+      # Format: sonar_project_key: github_repo_url
+      your-org_your-repo: "https://github.com/your-org/your-repo"
+
+  snyk:
+    enabled: false
+    token: "YOUR_SNYK_TOKEN"
+    org_id: "your-snyk-org-id"
+    repo_map:
+      # "snyk-project-uuid": "https://github.com/your-org/your-repo"
+
+  jenkins:
+    enabled: false
+    url: "https://your-jenkins.example.com"
+    user: "your-jenkins-user"
+    token: "YOUR_JENKINS_API_TOKEN"
+    repo_map:
+      # "jenkins-job-name": "https://github.com/your-org/your-repo"
+
+# ── LinearB Teams (used by: python linearb_ops.py teams sync) ────────────────
+# Define teams to create in LinearB. Run 'sync' to bulk-create them.
+# Members are added by email. joined_at is optional.
+teams:
+  - name: "Backend"
+    initials: "BE"
+    color: "#3B48B3"
+    members:
+      - email: "dev1@yourcompany.com"
+        joined_at: "2024-01-01"
+      - email: "dev2@yourcompany.com"
+
+  - name: "Frontend"
+    initials: "FE"
+    color: "#E84393"
+    members:
+      - email: "dev3@yourcompany.com"
+
+  # Add more teams following the same pattern:
+  # - name: "Platform"
+  #   initials: "PL"
+  #   color: "#F5A623"
+  #   parent_team: "Engineering"   # optional: nest under a parent team
+  #   members:
+  #     - email: "infra@yourcompany.com"

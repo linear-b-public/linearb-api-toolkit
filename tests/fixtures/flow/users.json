@@ -1,0 +1,37 @@
+{
+  "count": 6,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "id": 10,
+      "name": "Alice Smith",
+      "email": "alice@acme.com"
+    },
+    {
+      "id": 11,
+      "name": "Bob Jones",
+      "email": "bob@acme.com"
+    },
+    {
+      "id": 12,
+      "name": "Carol White",
+      "email": "carol@acme.com"
+    },
+    {
+      "id": 13,
+      "name": "Dave Brown",
+      "email": "dave@acme.com"
+    },
+    {
+      "id": 14,
+      "name": "Eve SSO-Only",
+      "email": null
+    },
+    {
+      "id": 15,
+      "name": "Frank Green",
+      "email": "frank@acme.com"
+    }
+  ]
+}
